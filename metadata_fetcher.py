@@ -126,6 +126,8 @@ def extract_metadata(data: bytes) -> dict:
         import exifread
         tags = exifread.process_file(io.BytesIO(data), details=False)
         if tags:
+            tags.pop("JPEGThumbnail", None)
+            tags.pop("TIFFThumbnail", None)
             return {str(k): str(v) for k, v in tags.items()}
     except ImportError:
         pass
