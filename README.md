@@ -202,3 +202,17 @@ As expected, the system successfully detected all duplicate images, all of which
 (I.e., see `n02093428-American_Staffordshire_terrier/n02093428_5635.jpg` and `n02093256-Staffordshire_bullterrier/n02093256_4090.jpg`, these are identical with the same MD5 checksum `b5bf240a9b92914f5bb93b4c703bf97c`).
 
 This experiment demonstrates that, for a heterogeneous image set, the first bytes of image files provide a sufficiently unique fingerprint. Within this dataset, the observed false positive is 0, resulting in a false positive rate of less than **1 in 20,000 (0.005%)**, indicating high discriminative reliability.
+
+# Clustering the onion domains leading to the same website on Tor
+
+Combine all archived fingeprinting information, the JSON files:
+
+```
+python detect_websites_sharing_same_images.py > archive_matches.txt
+```
+
+Clustering the domains together:
+ 
+```
+python cluster_websites.py archive_matches.txt > clusters.txt
+```
