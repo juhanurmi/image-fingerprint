@@ -9,7 +9,7 @@ The system generates a JSON file to store both the fingerprint and its metadata.
 ## Install
 
 ```sh
-python3.6 -m venv venv
+python3.14 -m venv venv
 source venv/bin/activate
 pip install -r requirements.txt
 ```
